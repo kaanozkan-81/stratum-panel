@@ -4,6 +4,122 @@ All notable changes to Stratum FW are listed here, newest first. Stratum FW upda
 update server (System > Update) or from an offline update file (`.sfu`); every update creates a ZFS boot
 environment, so the previous version can be booted again at any time.
 
+## 0.41.1 - 2026-12-06
+
+### Added
+- **Stratum FW Cloud Edition.** A separate edition for cloud providers, with its own install image
+  (`stratum-fw-cloud-<version>-amd64.iso`) and its own signed update channel. The standard edition is unchanged and
+  never receives the Cloud Edition's packages.
+  - **Configures itself at every start.** The firewall reads the platform's config drive (`cidata`,
+    `pc-meta-data.json`): network cards are matched by MAC address, the public network becomes WAN (DHCP) and the
+    private networks become LAN / OPT with the platform's address, prefix and MTU; host name and administrator
+    password follow the platform. Only what the platform changed is applied; the customer's own rules, NAT, VPN and
+    DHCP settings are never overwritten. Internal networks get a DHCP server.
+  - **Install and run, no questions.** The Cloud ISO installs itself on the first disk after a 10-second countdown
+    (Enter opens the installer menu instead) and restarts into the installed system. The setup wizard never runs in
+    the Cloud Edition: the settings come from the config drive. A disk that already holds Stratum FW is never
+    overwritten.
+  - **Managed by the platform's agent.** 22 `stratum.*` operations, JSON in and out, without signing in to the
+    panel: state, sync, firewall rules, port forwards, DHCP and static mappings, OpenVPN users with certificates and
+    `.ovpn` profiles, panel access from WAN, passwords. Invalid requests change nothing; passwords and keys are never
+    logged.
+  - **PlusClouds agent package** (`plusclouds-agent`), built from github.com/kaanozkan-81/stratum.agent: starts at
+    boot, restarts itself after 30 seconds if it stops, and its log is rotated daily.
+  - **Template images.** `stratum-cloud seal --yes --poweroff` removes every per-machine secret (panel certificate,
+    SSH host keys, VPN certificate authority, the agent's copy of the config drive, logs, users other than admin), so
+    every machine created from the template makes its own.
+  - **Web panel from the internet at the first start.** The panel (not SSH) is reachable from WAN after the first
+    start so the customer can make the first settings; once the customer restricts or closes it, it stays that way.
+
+### Fixed
+- **Installer: one installation at a time.** On images whose installer runs on both the screen and the serial
+  console, two installations could start at once and spoil the disk; the second console now waits for the first.
+- **Installer: failed steps stop the installation.** A disk that could not be partitioned, or a ZFS pool that could
+  not be created, was reported as "ok" and the installation went on with confusing errors; it now stops at that
+  step with the reason.
+
+## 0.41.0 - 2026-12-04
+
+### Added
+- **Captive portal: new sign-in page, "Stratum Hotspot" design.** A dark page with an amber accent and the Stratum
+  logo that works on phones and laptops. Your own logo, colour, title, message, terms and button text are used as
+  before; light accent colours get dark button text automatically.
+- **Captive portal: four languages.** The page can be shown in Turkish, English, Russian and German. Visitors switch
+  with the buttons at the top of the page and the choice is remembered. In the zone's settings, "Page language" sets the
+  default, or Automatic follows the visitor's phone language.
+- **Captive portal: guest-code tab.** For zones that sign in with a RADIUS server, the page offers
+  "Account" and "Guest code" tabs; a guest code is typed in one box and sent as both user name and password, which
+  matches temporary-access codes issued by a hotspot management system.
+
+### Changed
+- **Settings > Admin Access: management from the internet without SSH.** "Allow management from WAN (the internet)"
+  has a new option, "Include SSH". Without it, only the web panel is reachable from the internet; SSH stays reachable
+  from the internal networks. Existing settings do not change: SSH stays included unless "Include SSH" is turned off.
+
+## 0.40.6 - 2026-11-29
+
+### Added
+- **System > Power: restart and power-off screens.** After Restart or Power off, the page shows each step as it
+  happens instead of a single line of text.
+  - **Restart:** stopping the services, restarting, starting up, with a countdown of about two minutes. When the
+    firewall is back, the dashboard opens by itself.
+  - **Power off:** stopping the services, then shutting down. Every 2 seconds the page checks whether the firewall
+    still answers, and says it has powered off once it has gone silent.
+
+### Changed
+- **After an update, the Apply bar shows by itself.** When a new version writes some settings files differently,
+  the panel now offers Apply ("Stratum FW x.y.z writes some settings differently. Apply to finish the update"),
+  so an update can be finished without the command line.
+- **The menu keeps its place.** The left menu stays where it was scrolled when another page opens, and the page
+  that is open is always in sight.
+
+### Fixed
+- **Settings of network ports no longer in the machine are removed.** When a card was taken out, or the disk was
+  moved to other hardware, the old port's settings stayed in the system and could give a card put back later its
+  old address, possibly one another port uses now. Apply now removes them.
+
+## 0.40.5 - 2026-11-29
+
+### Fixed
+- **PPPoE did not connect after a restart.** Stratum FW switched PPPoE on with the setting `mpd5_enable`, but the
+  start-up script of mpd5 (the program that runs PPPoE) reads `mpd_enable`. So PPPoE was never started at boot: it
+  only came up when an Apply started it. That is why switching the WAN to another type and back to PPPoE "fixed"
+  it. The right setting is now written and the wrong one removed. Updating does not drop a PPPoE connection that is
+  already up.
+
+## 0.40.4 - 2026-11-29
+
+### Fixed
+- **PPPoE: the connection log was empty.** mpd5, which runs the PPPoE connection, wrote its messages at a level the
+  system log did not keep, so Diagnostics > Logs > PPPoE showed nothing. It now has a file of its own
+  (`/var/log/ppp.log`, kept for a week). The log covers the connection, authentication and address negotiation, so
+  a connection that fails can be followed step by step.
+
+## 0.40.3 - 2026-11-29
+
+### Added
+- **Realtek RTL8125 / 8126 / 8127 network cards (2.5, 5 and 10 GbE).** Many recent mainboards have one of these on
+  board, and FreeBSD has no driver for them out of the box. Stratum FW now ships Realtek's own driver:
+  - the installer switches it on when such a card is in the machine, so it works from the first start;
+  - on an installed system (a card added, or the disk moved to other hardware) it is switched on at start-up, and
+    the console says to restart once to use the card;
+  - the console menu names any network card that has no driver.
+  The driver is only used when a card needs it. Machines with other network cards are not affected.
+
+## 0.40.2 - 2026-11-29
+
+### Fixed
+- **Download Control: the web proxy starts again by itself.** If Squid stopped while Download Control was on, it
+  stayed stopped. This happened when Squid started before its network address was there, for example with network
+  ports that come up late. Squid is now started again within a minute, and each restart is noted in the system log.
+- **Download Control: an Apply could leave no web proxy running.** After a change, Squid was told to re-read its
+  settings, and on FreeBSD this could fail to open its port again and stop Squid altogether. Squid is now stopped
+  and started again instead, which takes a second or two.
+- **Download Control: names covered by another on the bypass list** (turkiye.gov.tr when gov.tr is there) are
+  left out of the proxy's list, so its log no longer warns about each.
+- **Download Control: checking the sites' certificates.** Squid looked for the list of trusted certificate
+  authorities in a file that does not exist on Stratum FW. It now uses the system's own list.
+
 ## 0.40.1 - 2026-11-26
 
 ### Fixed
