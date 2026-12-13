@@ -4,6 +4,90 @@ All notable changes to Stratum FW are listed here, newest first. Stratum FW upda
 update server (System > Update) or from an offline update file (`.sfu`); every update creates a ZFS boot
 environment, so the previous version can be booted again at any time.
 
+The standard edition updates from the standard channel; the Cloud Edition from its own channel. Both channels carry the same version from 0.43.0 on.
+
+## 0.43.1 - 2026-12-12
+
+### Fixed
+- **Cloud Edition: first start.** The platform's settings were applied within seconds, but the start-up then waited
+  3 minutes for the services the settings had started (DHCP/DNS, DHCP client, time, log collectors) and stopped them
+  when the time ran out: the first start took minutes and DHCP/DNS stayed off until the next restart. The start-up
+  now waits only for the settings themselves; the services keep running.
+
+### Notes
+- Released on both update channels. Only the Cloud Edition is affected; nothing changes on the standard edition.
+
+## 0.43.0 - 2026-12-12
+
+### Added
+- **Captive portal: works with Stratum Hotspot** - the firewall can stand in for a MikroTik router in front of a
+  Stratum Hotspot (or any RADIUS hotspot service built for MikroTik): the server needs no changes.
+  - **Sign-in by MAC address.** With "Sign in devices by their MAC address" on, devices the RADIUS server accepts by
+    their MAC address (Stratum Hotspot: the allowed MAC list) connect without the sign-in page - printers, TVs and
+    other devices that never open a page too. As on MikroTik, the user name and password sent are the MAC address
+    (AA:BB:CC:DD:EE:FF). A refused address is asked again after 5 minutes, an unanswered one after 1 minute.
+  - **5651 connection log.** Every connection a signed-in device opens can be sent to a syslog server (Stratum
+    Hotspot: the hotspot server, UDP 5514) in the MikroTik firewall-log line format its collector reads: time, device,
+    interface, protocol, inside address and port, MAC address, destination and port. Repeated first packets of the
+    same connection are sent once; at most 3000 records per second.
+  - **Hotspot name.** The Called-Station-Id sent to the RADIUS server can be set per zone (default: the zone's name).
+- Services > Captive Portal warns when an interface of a zone has no pass rule: devices could sign in and still reach
+  nothing, as every interface starts closed.
+
+### Notes
+- All new options are off by default; existing zones work as before.
+- Speed limits from the server are applied in both forms: WISPr-Bandwidth-Max-Up/Down and Mikrotik-Rate-Limit.
+
+## 0.42.1 - 2026-12-12
+
+### Added
+- **IPv6 over PPPoE.** A PPPoE WAN can now use IPv6 (Interfaces > WAN > IPv6: DHCPv6 or SLAAC), as on most
+  fibre lines with the modem in bridge mode. IPv6 is negotiated on the PPPoE session itself (IPv6CP); the address,
+  the default route and the delegated prefix come over the session and are shown on Interfaces > Assignments and
+  on the dashboard. After a reconnect, IPv6 is set up again by itself.
+- On a PPP connection the firewall uses a stable private IPv6 address (RFC 7217) instead of one built from a
+  hardware address.
+
+### Changed
+- A static IPv6 address is not offered on PPPoE (DHCPv6 or SLAAC).
+- Turning IPv6 on or off on a PPPoE WAN reconnects the PPPoE session once. Without IPv6 the PPPoE configuration is
+  exactly as before: installing this update does not reconnect PPPoE.
+
+### Fixed
+- **DHCP WAN without an address after moving it between ports.** On virtual network cards (KVM, XenServer, cloud
+  images) restarting a port does not drop its link, so FreeBSD did not start the DHCP client again: a WAN moved to
+  another port and back stayed without an address. The DHCP client is now started when it is not running.
+- Interfaces > WAN: a notice no longer touches the label of the field below it.
+
+## 0.42.0 - 2026-12-12
+
+### Added
+- **IPv6 on the WAN (first step of IPv6 support).** Interfaces > WAN has a new **IPv6 configuration** section:
+  - **DHCPv6** - an address and a delegated prefix from the provider (most fibre and cable lines). The prefix size
+    to ask for (/48 to /64, usually /56 or /60) and whether to ask for an address can be chosen.
+  - **SLAAC** - an address from the provider's router advertisements only.
+  - **Static** - a fixed IPv6 address with its gateway (a global address or the router's fe80:: address).
+  - **None** - the default: IPv6 stays completely off, as before.
+- IPv6 is for the firewall itself: it gets an IPv6 address and default route, and the delegated prefix is recorded
+  and shown. Internal networks stay IPv4 and nothing is routed over IPv6.
+- The WAN's IPv6 address and delegated prefix are shown on Interfaces > Assignments and on the dashboard's WAN card.
+
+### Security
+- IPv6 stays closed by default. With IPv6 on the WAN, the firewall still drops every IPv6 packet except what the
+  connection needs: neighbour discovery and router advertisements (link-local only), the DHCPv6 client, inbound
+  ICMPv6 errors (path MTU discovery), ping when WAN ping is allowed, and connections the firewall opens itself.
+  The web panel, SSH and every other service are not reachable over IPv6. IPv6 forwarding stays off.
+- The IPv6 client (dhcpcd) works on the WAN only and for IPv6 only: it never touches IPv4, the DNS servers
+  (resolv.conf), the host name or the time servers.
+
+### Changed
+- Changing the WAN's IPv6 settings does not restart the WAN: IPv4 connections stay up while IPv6 is applied, and an
+  unconfirmed change is reverted the same way.
+- New dependency: dhcpcd (installed automatically with the update, and included in the install image).
+
+### Notes
+- IPv6 over PPPoE followed in 0.42.1.
+
 ## 0.41.1 - 2026-12-06
 
 ### Added
