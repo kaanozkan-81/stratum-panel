@@ -6,6 +6,47 @@ environment, so the previous version can be booted again at any time.
 
 The standard edition updates from the standard channel; the Cloud Edition from its own channel. Both channels carry the same version from 0.43.0 on.
 
+## 0.45.0 — 15 December 2026
+
+Field requests from customers and dealers: a cleaner menu and interface screen, FortiGate-style firewall objects, per-user web filtering, a DNS health check and a brand-new Traffic Log.
+
+### New: Traffic Log (Log & Monitor > Traffic Log)
+Every connection through the firewall, allowed and blocked, recorded from the day it is switched on.
+
+- **Overview** — connections, data, blocked attempts, attackers and active devices with trends; connections over time; top devices (shown by Network User, Active Directory or DHCP name), top applications, top sites, countries (traffic and attacks), what was blocked and by which rule, and the interfaces. Ranges from 1 hour to "since start".
+- **Live sessions** — connections stream in as they end; "Open now" shows the firewall's live connections (long downloads included). Filter by action or by text; a detail panel shows who, where, the application, duration, data, country and the rule that blocked it.
+- **World map** — real country outlines; glowing arcs to the countries your traffic goes to and from the countries attacks come from.
+- **Interface flows** — a Sankey diagram of what each network's traffic goes to: application groups, internal networks, servers behind the firewall, blocked.
+- Sites and applications come from the DNS answers the firewall gives the devices; countries from the regional internet registries' lists.
+- pf reports each connection when it ends (pflow); nothing is copied from the traffic itself.
+- Switch it on under System > Settings > Logging. Connections are kept 30 days in detail (adjustable) within a disk limit; hourly and daily totals are kept for good.
+- The data shows who connected where: only administrators can open it, and every look is logged.
+
+### Interfaces
+- Interfaces and VLANs on one screen, Sophos style.
+- Physical ports are named Port0, Port1, …; a VLAN shows as "Port1 VLAN 10". No more igb0 or OPT1 in the panel.
+- Real link state: a port without a cable shows Down; a VLAN that carried no traffic for 2 minutes shows Down.
+
+### Firewall
+- FortiGate-style address objects: one per interface subnet ("LAN address"), following the interface when its subnet changes.
+- Built-in services (HTTP, HTTPS, DNS, SSH, RDP, SMB, …) and service groups (Web Access, Email Access, Windows AD, Remote Access), usable in rules.
+- Rule summary card: hover the Pass / Block badge for live hits, packets, data and open connections.
+- Broadcast / multicast rule per interface: Block (default), Pass or off.
+
+### Network Users and Web Filter
+- Firewall > Network Users: users and groups of devices, by IP or MAC address.
+- Web Filter policies can target a user or a group.
+- Preview: Active Directory sign-ins. The firewall reads who signed in on which computer from the domain controller over WinRM (encrypted), with nothing installed on the controller. Includes a step-by-step Test connection. Web Filter policies for AD users and groups come in the next release.
+
+### DNS
+- DNS Resolver health check: when names cannot be resolved, the DNS page and the panel's alerts say why (DNSSEC failing upstream, DNS intercepted or blocked by the upstream network, upstream servers not answering, no internet) and what to do.
+
+### Panel
+- The menu is a tree; the Stratum FW logo opens the Dashboard.
+
+### Notes
+- The Traffic Log and Active Directory are off until switched on; nothing changes on existing firewalls.
+
 ## 0.43.1 - 2026-12-12
 
 ### Fixed
