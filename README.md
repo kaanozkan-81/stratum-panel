@@ -9,7 +9,7 @@
   <a href="https://hotspot.stratumfw.com"><img src="https://img.shields.io/badge/Stratum_Hotspot-Cloud_RADIUS_%26_5651-0ea5e9?style=for-the-badge" alt="Stratum Hotspot"></a>
   <a href="https://stratumfw.com/product/ai-assistant/"><img src="https://img.shields.io/badge/AI_Assistant-16_Read--Only_MCP_Tools-f59e0b?style=for-the-badge" alt="AI Assistant"></a>
   <a href="https://stratumfw.com/plusclouds/"><img src="https://img.shields.io/badge/Cloud_Edition-Powered_by_PlusClouds-10b981?style=for-the-badge" alt="Cloud Edition"></a>
-  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Release-v0.45.0-6366f1?style=for-the-badge" alt="Release v0.45.0"></a>
+  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Release-v0.46.0-6366f1?style=for-the-badge" alt="Release v0.46.0"></a>
 </p>
 
 <br>
@@ -24,7 +24,7 @@
 
 **Stratum Firewall** is a self-contained `amd64` firewall, multi-vendor VPN hub, cloud-ready appliance, and layered threat-defense gateway built on **FreeBSD 15.1-RELEASE**, stateful `pf`, and **OpenZFS**, managed through an asynchronous **Python 3.12 / FastAPI** control plane with zero PHP and **`$0/year`** recurring licensing.
 
-* **Current Release:** `v0.45.0` (December 12, 2026 — Standard & Cloud Edition Channels) — [Full Release History (`CHANGELOG.md`)](./CHANGELOG.md)
+* **Current Release:** `v0.46.0` (December 12, 2026 — Standard & Cloud Edition Channels) — [Full Release History (`CHANGELOG.md`)](./CHANGELOG.md)
 * **Interactive Live Demo (FreeBSD 15.1 VM, Light & Dark UI, no signup):** [https://demo.stratumfw.com](https://demo.stratumfw.com)
 * **Offline VGA `.iso` & Headless `115200 8N1` Serial `.img` Installers:** [https://stratumfw.com/download/](https://stratumfw.com/download/)
 * **48-Chapter Bilingual User Manual (EN & TR):** [English Manual](https://stratumfw.com/manual/) · [Türkçe Kullanım Kılavuzu](https://stratumfw.com/tr/manual/)

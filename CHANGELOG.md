@@ -6,6 +6,53 @@ environment, so the previous version can be booted again at any time.
 
 The standard edition updates from the standard channel; the Cloud Edition from its own channel. Both channels carry the same version from 0.43.0 on.
 
+## 0.46.0 — 15 December 2026
+
+Security in one place: a new Security menu with DNS Security and Anti Virus, the Keep step only where a change can cut access, and fixes found along the way.
+
+### New: Security menu
+- DNS Security, Web Filter, Application Control, Anti Virus, Download Control, Intrusion Detection and Blocklists are together under Security. Their pages and addresses are unchanged.
+
+### New: DNS Security (Security > DNS Security)
+Every name the devices of the protected networks look up is checked against threat intelligence before they connect. Works in the background; nothing to install on the devices.
+
+- **Threat categories**, each switched on or off: Malware, phishing & botnets · Scams & fake shops · Cryptomining · Abused hosting & dynamic DNS · Ads & trackers (optional).
+- **Sources** chosen for licences that allow use in a commercial product (HaGeZi, GPL-3.0; NoCoin, MIT), downloaded by the firewall itself every 6 hours. The threat list size follows the firewall's memory: the full list (about 850,000 names) from 6 GB, the standard list (about 290,000) below.
+- **Online check** (off by default): names in none of the lists are checked by Quad9, a non-profit DNS service with threat intelligence from more than 20 partners. Only the name is sent, never which device asked.
+- **Stop filter bypass**: DNS of the protected networks is answered by the firewall whatever server a device asks; DNS over HTTPS servers and DNS over TLS (port 853) are blocked.
+- **Infected devices**: a device that looks up made-up names (DGA) or tunnels data through DNS is flagged on the Overview and reported through the notifications. Antivirus and reputation lookups are left out. Nothing is cut off.
+- **Warning page**: with the Block Page CA, a blocked site shows why it was blocked and the kind of threat; otherwise it simply does not resolve.
+- **Overview**: queries answered, threats blocked, devices that asked for threats, bypass attempts stopped, threats over time and by type, the most blocked threats, the devices that need attention. **Threat log**, **Threat sources** (with Update now) and **Exceptions** (never / always block, and a check for any domain).
+- The Overview and the Threat log show which device asked for which name: only administrators can open them, and every look is logged.
+
+### New: Anti Virus (Security > Anti Virus)
+Files downloaded through the web proxy (Download Control) are scanned by ClamAV before the devices get them.
+
+- A virus found: the device gets a page naming the virus in place of the file (Block), or the file goes through and the virus is recorded (Only record it).
+- Programs, scripts, archives and documents are scanned by default (choice of kinds), up to 25 MB (adjustable to 100 MB); larger files pass unscanned so big downloads are not held up. When the scanner cannot answer, the file is handed on: the proxy never breaks downloads.
+- Signatures: ClamAV's own (Cisco Talos), updated 12 times a day. The scanner keeps them in memory (about 1.3 GB).
+- The page shows the scanner and its signatures, viruses blocked, the most found virus and every detection (device, site, file, virus).
+- A second layer next to the antivirus on the devices, not a replacement for it.
+
+### Apply
+- The Keep step (automatic revert unless kept within 120 s) is asked only for changes that can cut the way to the firewall or change the system: interfaces, VLANs, virtual IPs, gateways, routes, admin access, system settings, tuning, the anti-lockout rule, updates. The apply bar says which. Everything else is applied at once; if a step fails, the change is reverted automatically.
+
+### Interfaces
+- A port or VLAN used by one interface is no longer offered to another in the port lists.
+
+### SSH
+- When SSH is open on WAN, an address that opens more than 10 SSH connections at once, or more than 8 a minute, is blocked on WAN for an hour (all ports). Other addresses are not affected.
+- Cloud Edition (already in 0.45.1): at the first start SSH is open on WAN on port 22 for root with the platform's password; the platform's SSH keys are added.
+
+### Fixes
+- Download Control: Squid could stop at once when its log or pid directory was not its own, while Apply reported success. Both are put right before every start, and Apply now reports a Squid that does not start.
+- After an update the Traffic Log collector, the block page server and the download checker are restarted with the new code too.
+
+### Notes
+- DNS Security and Anti Virus are off until switched on; nothing changes on existing firewalls.
+- Anti Virus needs Download Control's proxy. With DNS Security's full list and Anti Virus on, plan for 8 GB of memory.
+- ClamAV is installed with the update (about 100 MB, plus about 300 MB of signatures when Anti Virus is switched on).
+
 ## 0.45.0 — 15 December 2026
 
 Field requests from customers and dealers: a cleaner menu and interface screen, FortiGate-style firewall objects, per-user web filtering, a DNS health check and a brand-new Traffic Log.
