@@ -6,6 +6,48 @@ environment, so the previous version can be booted again at any time.
 
 The standard edition updates from the standard channel; the Cloud Edition from its own channel. Both channels carry the same version from 0.43.0 on.
 
+## 0.55.14 — 24 December 2026
+
+- The High Availability card on the dashboard names the interface whose cable was pulled.
+
+## 0.55.11 – 0.55.13 — 24 December 2026
+
+- PlusClouds AI added as a provider for AI Assistant.
+- AI Assistant prepares firewall rules, port forwards and aliases. Saving and applying stay with the administrator.
+- A High Availability card on the dashboard shows the state of both devices.
+
+## 0.55.0 – 0.55.9 — 24 December 2026
+
+- When the port of an interface changes, its VLANs move with it.
+- Block and Reject rules on the WAN are checked before port forwards, panel and SSH access, and ping.
+- **Only** / **Everything except** for source and destination in the rule form.
+- A memory warning against switching on every list and category at once.
+- Fixes for High Availability and requests from the field.
+
+## 0.53.2 — 24 December 2026
+
+- High Availability: settings are sent from the first device to the second automatically.
+- High Availability: the active device hands out DHCP addresses.
+
+## 0.50.0 – 0.51.2 — 18 December 2026
+
+- High Availability: shared CARP addresses and synchronised connection states.
+- The **Keep changes** confirmation is gone. **Apply changes** takes effect at once.
+
+## 0.49.0 — 17 December 2026
+
+- Trusted Devices: chosen devices reach the internet without passing through the security filters.
+
+## 0.48 — 17 December 2026
+
+- New dashboard: Control center.
+- A DNS resolver that stops answering is restarted automatically.
+- Faster Apply.
+
+## 0.47.0 — 15 December 2026
+
+- Zero-Day Protection: recognises harmful files without a signature by their structure.
+
 ## 0.46.0 — 15 December 2026
 
 Security in one place: a new Security menu with DNS Security and Anti Virus, the Keep step only where a change can cut access, and fixes found along the way.
