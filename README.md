@@ -6,7 +6,7 @@
 
 [![Stratum FW Control center: the state of the firewall on one page](https://stratumfw.com/images/home/dashboard.webp)](https://demo.stratumfw.com/)
 
-**Installer:** 0.55.14 (24 December 2026). Installed firewalls get newer versions from **System > Update** in the panel. See the [changelog](CHANGELOG.md).
+**Current version:** 0.55.31 (28 December 2026). The installer is 0.55.14; after installing, get the current version from **System > Update** in the panel. See the [changelog](CHANGELOG.md).
 
 ## Try it
 
@@ -23,8 +23,8 @@ You need a 64-bit x86 processor, 2 GB of memory (4 GB for the DNS lists and Web 
 | Internet lines | Lines probed every second, automatic failover, a chosen line for chosen traffic |
 | Rules | Rules by network, country, service and time of day, port forwards, NAT |
 | VPN | OpenVPN and WireGuard for remote users, WireGuard and IPsec between sites |
-| Protection | Blocklists, DNS Security, Web Filter, Application Control, Intrusion Detection (Suricata), Download Control, Anti Virus (ClamAV), Zero-Day Protection |
-| High Availability | Two devices work as one firewall, with settings and open connections kept in sync |
+| Protection | DNS Security, Web Filter with a [daily site list for Türkiye](https://stratumfw.com/stratum-intel/), Application Control, Intrusion Detection (Suricata), Download Control, Anti Virus (ClamAV), Zero-Day Protection |
+| High Availability | Two devices work as one firewall, with settings and open connections kept in sync. Remote access VPN comes back by itself after a takeover |
 | Guest network | Captive portal in Turkish, English, Russian and German |
 | Traffic records | Traffic Log: who connected where, when and how much |
 | AI Assistant | Answers from the live state of the firewall and prepares rules. You save and apply them. Works with Ollama on your own network too |
@@ -36,7 +36,7 @@ Import your `config.xml`: interfaces, rules, NAT, aliases, DHCP and DNS come wit
 
 ## What it does not do today
 
-IPv6 on internal networks, Web Filter policies by Active Directory group, and a cloud sandbox. The [comparison page](https://stratumfw.com/compare/) says when OPNsense, pfSense, FortiGate or Sophos is the better choice.
+IPv6 on internal networks, IPsec and site-to-site VPN in a High Availability takeover, Web Filter policies by Active Directory group, and a cloud sandbox. The [comparison page](https://stratumfw.com/compare/) says when OPNsense, pfSense, FortiGate or Sophos is the better choice.
 
 ## About this repository
 
@@ -56,6 +56,7 @@ It holds the release history, documentation images and the issue tracker. The so
 - [İndir](https://stratumfw.com/tr/download/) ve [adım adım kurulum](https://stratumfw.com/tr/blog/ucretsiz-guvenlik-duvari-kurulumu/)
 - [Canlı demo](https://demo.stratumfw.com/)
 - [Türkçe kullanım kılavuzu](https://stratumfw.com/tr/manual/)
+- [Stratum Intel: Türkiye için günlük site listesi](https://stratumfw.com/tr/stratum-intel/)
 - [OPNsense'ten geçiş](https://stratumfw.com/tr/opnsense-gecisi/)
 
 © 2026 Kaan Özkan

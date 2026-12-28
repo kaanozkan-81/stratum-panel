@@ -4,7 +4,59 @@ All notable changes to Stratum FW are listed here, newest first. Stratum FW upda
 update server (System > Update) or from an offline update file (`.sfu`); every update creates a ZFS boot
 environment, so the previous version can be booted again at any time.
 
-The standard edition updates from the standard channel; the Cloud Edition from its own channel. Both channels carry the same version from 0.43.0 on.
+The standard edition updates from the standard channel; the Cloud Edition from its own channel.
+
+## 0.55.28 – 0.55.31 — 28 December 2026
+
+- **High Availability: the VPN comes back by itself after a takeover.** In our test, the VPN was running on the secondary 25 seconds after the primary lost its power. Handing back took 5 seconds. The password was not asked again.
+- Panel and VPN users, OpenVPN certificates, WireGuard keys and the certificates of the Block Page and Download Control are sent to the secondary, encrypted, within a minute after a change.
+- OpenVPN answers from the shared WAN address. VPN users get the shared address as DNS server too, so names keep working after a takeover.
+- Every start of the VPN server is checked. If it does not run, Apply says FAILED.
+- **You can leave the page while an Apply is running.** “Keep changes” no longer appears by mistake. The progress and the result are shown on whichever page you are on.
+- Not sent to the secondary yet: IPsec and site-to-site keys, the panel’s own web certificate and captive portal users.
+
+## 0.55.26 – 0.55.27 — 27 December 2026
+
+- **A new category in DNS Security: Stratum Threat Hunter (on trial).** It blocks new phishing and scam sites found by our own hunter. It is off after the update, and nothing changes until you switch it on.
+- The firewall takes new finds once an hour. The list is signed. Public bodies and well-known sites cannot be in it.
+- The Threat log shows under this name only the sites that no other list knew.
+- Block Page has a page of its own under Security. Web Filter, Application Control and DNS Security use it.
+- Country lists moved to the **Country groups** tab of Firewall > Aliases. The groups you made stay as they are, and old links still work.
+
+## 0.55.24 – 0.55.25 — 26 December 2026
+
+- **Our own site list for Türkiye:** betting, adult, piracy, games, dating, shopping and more. It completes the ready-made lists.
+- The list is renewed every day and the firewall takes it by itself. A list with a wrong signature or checksum is not used, and the last good one stays when there is no connection.
+- Betting and adult sites that change their number (name1234.com) are blocked together with their next numbers.
+- With **Catch new betting addresses by their name**, new addresses of known betting families are recognised by name. The first visit may open, the site is blocked a few seconds later.
+- Sites that the ready-made lists put in the wrong category were corrected: Donanım Arşivi, Google Play, Downdetector, MEGA, Meetup and others.
+- On a device with little memory, a category that does not fit is loaded without our additions instead of being left out.
+
+## 0.55.21 – 0.55.23 — 25 December 2026
+
+- **DNS Security and Blocklists on one page:** one switch each for dangerous sites, attacker addresses and ads. The firewall chooses the lists.
+- A memory limit for lists: 40% of the device’s memory. A list that does not fit is not loaded, and the page says which one.
+- One list of exceptions for DNS Security and attacker addresses. Entries of the former Blocklists page are taken over.
+- Large lists are loaded in the background. DNS no longer stops during Apply and list updates.
+- List downloads wait for the DNS resolver and try again after a failure. Web Filter shows which categories are not blocked yet, and why.
+- A browser with encrypted DNS can no longer go around the Web Filter (with **Devices cannot go around the filter** on).
+- Older policies use the new list with Turkish betting sites too. Horse racing and betting tip sites were added.
+- Saving a policy starts the download of its lists at once, with the progress at the top of the page.
+
+## 0.55.19 – 0.55.20 — 25 December 2026
+
+- **Web Filter comes with ready-made policies:** Office, Office strict, Basic and Guest Wi-Fi. Nothing is blocked until you switch it on.
+- One page chooses the policy of every network, user and group. A policy is a short list of site types with Allow or Block.
+- Better lists for adult, betting, piracy and VPN sites.
+- Games no longer blocks Google Play, Social networks no longer WhatsApp, Chat no longer Microsoft Teams, Webmail no longer company mail.
+
+## 0.55.15 – 0.55.18 — 25 December 2026
+
+- **Firewall > Countries:** country lists have a page of their own. A country can be chosen directly in rules, port forwards and outbound NAT.
+- Default rules can be changed on Firewall > Rules. A change that would lock you out of the panel is refused, with the reason.
+- The interface is chosen in the rule form. Rules created by a port forward carry a NAT label.
+- **Logs name the rule in words.** Click a line of the Firewall Log to see why a packet was blocked or allowed.
+- The Traffic Log shows which rule allowed an open connection.
 
 ## 0.55.14 — 24 December 2026
 
