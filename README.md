@@ -46,6 +46,8 @@ It holds the release history, documentation images and the issue tracker. The so
 - **A security problem:** write to [security@stratumfw.com](mailto:security@stratumfw.com), please do not open an issue.
 - **Installation, migration or maintenance for your company:** [info@stratumfw.com](mailto:info@stratumfw.com)
 
+© 2026 Kaan Özkan. All rights reserved. [Terms of use](https://stratumfw.com/legal/terms/)
+
 ---
 
 ## Türkçe
@@ -59,4 +61,4 @@ It holds the release history, documentation images and the issue tracker. The so
 - [Stratum Intel: Türkiye için günlük site listesi](https://stratumfw.com/tr/stratum-intel/)
 - [OPNsense'ten geçiş](https://stratumfw.com/tr/opnsense-gecisi/)
 
-© 2026 Kaan Özkan
+© 2026 Kaan Özkan. Tüm hakları saklıdır. [Kullanım koşulları](https://stratumfw.com/tr/legal/terms/)
