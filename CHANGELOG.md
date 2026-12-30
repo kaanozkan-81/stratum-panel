@@ -6,6 +6,16 @@ environment, so the previous version can be booted again at any time.
 
 The standard edition updates from the standard channel; the Cloud Edition from its own channel.
 
+## 0.55.32 – 0.55.34 — 29 December 2026
+
+- **New installation files:** the ISO and IMG are now version 0.55.34.
+- **The filters apply to devices that use Download Control as well.** A browser that used the firewall as its proxy got around the Web Filter, DNS Security and Safe Search. This is fixed: the policy of the device’s network, user or group applies.
+- A blocked site shows the warning page through the proxy too, over HTTPS as well. These visits are recorded under the device’s own address.
+- **DNS answers within seconds when it has to start again.** With large lists, this could take up to 2.5 minutes on a small processor. The large lists are now loaded while DNS answers. Until they are loaded, a few minutes at most, they do not block yet. Your own lists and small lists work from the first second.
+- On firewalls without enough free memory, DNS starts as before.
+- Web Filter > Lists and settings fits the screen, and sites found by keywords have a table of their own.
+- If you come from 0.55.31 or earlier, press **Apply changes** after the update. DNS and the proxy start again once.
+
 ## 0.55.28 – 0.55.31 — 28 December 2026
 
 - **High Availability: the VPN comes back by itself after a takeover.** In our test, the VPN was running on the secondary 25 seconds after the primary lost its power. Handing back took 5 seconds. The password was not asked again.

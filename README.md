@@ -6,7 +6,7 @@
 
 [![Stratum FW Control center: the state of the firewall on one page](https://stratumfw.com/images/home/dashboard.webp)](https://demo.stratumfw.com/)
 
-**Current version:** 0.55.31 (28 December 2026). The installer is 0.55.14; after installing, get the current version from **System > Update** in the panel. See the [changelog](CHANGELOG.md).
+**Current version:** 0.55.34 (29 December 2026). The installer is the same version; install later versions from **System > Update** in the panel. See the [changelog](CHANGELOG.md).
 
 ## Try it
 
